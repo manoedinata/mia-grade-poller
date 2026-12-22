@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mia-grade-poller"
+version = "0.1.0"
+description = "Watch myITS Academics grades and notify when a course's grade changes"
+requires-python = ">=3.10"
+dependencies = ["cryptography", "requests", "secretstorage"]
+
+[project.scripts]
+mia-grade-poller = "mia_grade_poller.poller:main"
+
+[dependency-groups]
+dev = ["pytest"]

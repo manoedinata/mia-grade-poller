@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 """Watch myITS Academics grades and notify when a course's grade changes.
 
 Uses the login session from Chrome's Default profile.
@@ -95,7 +94,7 @@ def save(grades):
     tmp.replace(STATE)
 
 
-def main():
+def poll():
     old = json.loads(STATE.read_text()) if STATE.exists() else None
     session = chrome_session()
     logged_out = False
@@ -126,8 +125,8 @@ def main():
         time.sleep(INTERVAL)
 
 
-if __name__ == "__main__":
+def main():
     try:
-        main()
+        poll()
     except KeyboardInterrupt:
         pass
